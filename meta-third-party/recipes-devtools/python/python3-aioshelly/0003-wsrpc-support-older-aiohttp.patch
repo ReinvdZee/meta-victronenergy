@@ -1,0 +1,43 @@
+From a78419ebb8d76f15b70a91216e3a81fc28b8d356 Mon Sep 17 00:00:00 2001
+From: ReinvdZee <rvanderzee@victronenergy.com>
+Date: Mon, 26 Oct 2026 15:17:42 +0000
+Subject: [PATCH] wsrpc: support aiohttp < 3.10
+
+Scarthgap ships aiohttp 3.9.5, while aioshelly uses some newer API:
+
+- ClientWebSocketResponse.send_frame was added in aiohttp 3.11, use
+  send_str instead.
+- client_exceptions.ClientConnectionResetError was added in aiohttp 3.10.
+  It is a subclass of ConnectionResetError, which older versions raise
+  directly, so catch that instead.
+
+Upstream-Status: Inappropriate [oe specific]
+---
+ aioshelly/rpc_device/wsrpc.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/aioshelly/rpc_device/wsrpc.py b/aioshelly/rpc_device/wsrpc.py
+index c9f906a..4c4fb8e 100644
+--- a/aioshelly/rpc_device/wsrpc.py
++++ b/aioshelly/rpc_device/wsrpc.py
+@@ -386,7 +386,7 @@ class WsRPC(WsBase):
+                         self._port,
+                         err,
+                     )
+-                except (ConnectionClosed, client_exceptions.ClientConnectionResetError):
++                except (ConnectionClosed, ConnectionResetError):
+                     _LOGGER.debug(
+                         "Connection issue with device %s:%s",
+                         self._ip_address,
+@@ -608,7 +608,7 @@ class WsRPC(WsBase):
+         if TYPE_CHECKING:
+             assert self._client
+ 
+-        await self._client.send_frame(json_bytes(data), WSMsgType.TEXT)
++        await self._client.send_str(json_bytes(data).decode())
+ 
+ 
+ class WsServer(WsBase):
+-- 
+2.43.0
+

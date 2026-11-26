@@ -1,0 +1,41 @@
+From 6d741ba01a1da88961ce93f5da7ab40b0ea4ebeb Mon Sep 17 00:00:00 2001
+From: ReinvdZee <rvanderzee@victronenergy.com>
+Date: Mon, 26 Oct 2026 13:29:19 +0000
+Subject: [PATCH 2/2] rpc_device: import BleRPC lazily
+
+bleak and bleak-retry-connector are only needed for the BLE transport,
+which Venus OS doesn't use. Import them only when it is actually used, so
+the WebSocket based RpcDevice works without them installed.
+
+Upstream-Status: Inappropriate [venus specific]
+---
+ aioshelly/rpc_device/device.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/aioshelly/rpc_device/device.py b/aioshelly/rpc_device/device.py
+index 5c43ed4..bc997a7 100644
+--- a/aioshelly/rpc_device/device.py
++++ b/aioshelly/rpc_device/device.py
+@@ -41,7 +41,9 @@ from ..exceptions import (
+     ShellyError,
+ )
+ from ..json import JSONDecodeError, json_dumps, json_loads
+-from .blerpc import BleRPC
++if TYPE_CHECKING:
++    from .blerpc import BleRPC
++
+ from .models import (
+     ShellyBLEConfig,
+     ShellyBLESetConfig,
+@@ -124,6 +126,8 @@ class RpcDevice:
+             # BLE transport (guaranteed non-None by ConnectionOptions)
+             if TYPE_CHECKING:
+                 assert options.ble_device is not None
++            from .blerpc import BleRPC  # noqa: PLC0415
++
+             self._rpc = BleRPC(options.ble_device)
+ 
+         # Subscribe to WebSocket updates if using WsRPC
+-- 
+2.43.0
+
