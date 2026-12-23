@@ -9,7 +9,7 @@ SRC_URI = " \
     gitsm://github.com/victronenergy/venus-extension-manager.git;branch=master;protocol=ssh;user=git \
     file://start-venus-extension-manager.sh \
 "
-SRCREV = "db46202f50ab4818d6f3826bef14b1435b11468a"
+SRCREV = "c7b75e0f0adcc9801eb696bf4325f7208c279b5d"
 S = "${WORKDIR}/git"
 
 # A service template: venus-platform installs the service and restarts it

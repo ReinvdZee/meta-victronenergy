@@ -41,12 +41,12 @@ DAEMONTOOLS_SCRIPT = ". /etc/profile.d/qt6.sh && exec ${@softlimit(d, data=76800
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 # TEMP: the extension manager changes are only on the fork, at
-# tag v1.4.8-extension-manager6.
+# tag v1.4.9-extension-manager7.
 SRC_URI = " \
     gitsm://github.com/nmbath/gui-v2.git;branch=integration/extension-manager;protocol=ssh;user=git \
     file://0001-GUI-plugins-install-gui-v2-plugin-compiler.py-as-a-p.patch \
 "
-SRCREV = "a76ff21725d754070c7a1be06b72261964b80a0c"
+SRCREV = "d93a61a78a65cecf28639e10b1449105a055a843"
 S = "${WORKDIR}/git"
 
 do_install:append() {

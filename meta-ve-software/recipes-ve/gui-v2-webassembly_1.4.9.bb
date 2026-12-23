@@ -3,11 +3,11 @@ include gui-v2.inc
 # TEMP: the extension manager changes are not yet in an official
 # GUIv2 release; the zip is the release of the tag on the fork.
 SRC_URI = " \
-	https://github.com/nmbath/gui-v2/releases/download/v1.4.8-extension-manager6/venus-webassembly.zip;downloadfilename=venus-webassembly-v1.4.8-extension-manager6.zip \
+	https://github.com/nmbath/gui-v2/releases/download/v1.4.9-extension-manager7/venus-webassembly.zip;downloadfilename=venus-webassembly-v1.4.9-extension-manager7.zip \
 	file://calc-gui-v2-wasm-sha26.sh \
 	file://localsettings \
 "
-SRC_URI[sha256sum] = "18aebbf245ff96e6119c66fb0a6189749f35b1da7c89cbe0e5f375d9c11e4188"
+SRC_URI[sha256sum] = "24ed2fbdecc4d6576871696cc216146abdb2c9c88d00087b05a7c7e9323550bb"
 S = "${UNPACKDIR}/wasm"
 
 inherit localsettings www
