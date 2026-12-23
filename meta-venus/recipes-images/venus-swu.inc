@@ -65,6 +65,7 @@ SWU_EXTRA_IMAGES ?= ""
 SWU_EXTRA_IMAGES:append:einstein = " preinstalled-apps-pending"
 SWU_EXTRA_IMAGES:append:nanopi = " preinstalled-apps-pending"
 SWU_EXTRA_IMAGES:append:k3 = " preinstalled-apps-pending"
+SWU_EXTRA_IMAGES:append:rpi = " preinstalled-apps-pending"
 do_swuimage[depends] += "preinstalled-apps:do_deploy"
 
 python () {
